@@ -1,0 +1,22 @@
+name: repro
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  reproduce-force-kill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      # This step is EXPECTED TO FAIL with:
+      #   "process did not exit within 2000ms after stop, force-killed it"
+      # even though the single test passes. That failure IS the bug being reported.
+      - name: playwright test (PWTEST_CHILD_PROCESS_TIMEOUT=2000, teardown needs 3000ms)
+        run: npx playwright test
+        env:
+          PWTEST_CHILD_PROCESS_TIMEOUT: 2000

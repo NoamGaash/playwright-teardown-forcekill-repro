@@ -1,0 +1,12 @@
+{
+  "name": "pw-teardown-forcekill-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal repro: a worker fixture with timeout:0 is force-killed mid-teardown by PWTEST_CHILD_PROCESS_TIMEOUT",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.0"
+  }
+}
